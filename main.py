@@ -28,8 +28,10 @@ def gate(text):
 def emit():
     out_dir = os.path.dirname(TARGET)
     os.makedirs(out_dir, exist_ok=True)
-    with open(TARGET, "w", encoding="utf-8") as fh:
+    tmp = TARGET + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
         fh.write(gate(ENTRY))
+    os.replace(tmp, TARGET)
 
 
 def confirm():

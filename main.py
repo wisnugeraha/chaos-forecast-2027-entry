@@ -16,9 +16,11 @@ TARGET = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.tx
 def gate(text):
     if not text.strip():
         raise SystemExit("gate: blank entry refused")
+    if text != text.strip():
+        raise SystemExit("gate: leading/trailing whitespace refused")
     if len(text) > LIMIT:
         raise SystemExit("gate: over the char limit: %d > %d" % (len(text), LIMIT))
-    if "\n" in text:
+    if "\n" in text or "\r" in text:
         raise SystemExit("gate: must be a single line")
     return text
 
